@@ -1,0 +1,366 @@
+/* ==========================================================================
+   [THEME SYSTEM] DESIGN TOKENS
+   Global CSS variables for color palette, spacing, and visual effects.
+   ========================================================================== */
+:root {
+    /* Brand Colors */
+    --primary: #3b82f6;
+    /* Main action color (Blue) */
+    --primary-dark: #2563eb;
+    /* Hover state for primary actions */
+    --secondary: #64748b;
+    /* Secondary actions/neutral elements */
+
+    /* Backgrounds & Text */
+    --bg-body: #f1f5f9;
+    /* App background (Slate-50) */
+    --bg-card: #ffffff;
+    /* Component background */
+    --text-main: #1e293b;
+    /* Primary text color */
+    --text-muted: #64748b;
+    /* Helper text/Labels */
+
+    /* Shape & Depth */
+    --border-radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   [RESET & BASE] GLOBAL STYLES
+   Normalizing box model and setting up typography.
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    /* Padding bottom reserved for the fixed chatbot widget to prevent overlap */
+    padding-bottom: 80px;
+}
+
+/* ==========================================================================
+   [LAYOUT] HEADER & CONTAINER
+   High-level structural elements.
+   ========================================================================== */
+.main-header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.main-header h1 {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.main-header p {
+    color: var(--text-muted);
+}
+
+/* Main wrapper for centered content strategy */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   [COMPONENT] CARD MODULE
+   Base style for all major sections (Search, Custom Scrape, etc.).
+   ========================================================================== */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   [COMPONENT] TABS NAVIGATION
+   Controls the switching mechanism between search modes.
+   ========================================================================== */
+.tabs-nav {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+.tab-btn:hover {
+    color: var(--primary);
+}
+
+/* Active State for Tabs */
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+/* Tab Content Animation */
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.3s forwards;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   [COMPONENT] FORM ELEMENTS
+   Input groups, selects, and buttons.
+   ========================================================================== */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.input-group input,
+.input-group select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+}
+
+/* Buttons Configuration */
+button[type="submit"] {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: white;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background-color: #475569;
+}
+
+/* ==========================================================================
+   [COMPONENT] RESULTS DISPLAY
+   Grid layout for generated scrape results.
+   ========================================================================== */
+.results-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.result-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    /* Visual indicator */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.result-item h4 {
+    margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   [UI STATE] LOADING INDICATORS
+   Spinner and utility classes for visibility management.
+   ========================================================================== */
+#loader {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+}
+
+.spinner {
+    width: 30px;
+    height: 30px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   [WIDGET] FLOATING AI ASSISTANT
+   Fixed position chatbot with open/close state management.
+   ========================================================================== */
+#chatbot-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+    /* Ensure it stays above other content */
+    overflow: hidden;
+}
+
+/* State: Closed (Hidden via translation) */
+.chatbot-closed {
+    transform: translateY(350px);
+    /* Match this with body height */
+}
+
+.chatbot-closed .chatbot-header {
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.chatbot-header {
+    background: var(--primary);
+    color: white;
+    padding: 12px 15px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.chatbot-body {
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chat Log Area */
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8fafc;
+    font-size: 0.9rem;
+}
+
+/* Message Bubbles */
+.msg {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    max-width: 85%;
+}
+
+.msg.bot {
+    background: #e2e8f0;
+    color: var(--text-main);
+    align-self: flex-start;
+}
+
+.msg.user {
+    background: var(--primary);
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+/* Chat Input Area */
+#chat-form {
+    display: flex;
+    border-top: 1px solid #e2e8f0;
+    padding: 10px;
+}
+
+#chat-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 5px;
+}
+
+#chat-form button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   [RESPONSIVE] MEDIA QUERIES
+   Adaptations for mobile devices (< 600px).
+   ========================================================================== */
+@media (max-width: 600px) {
+    .input-group {
+        flex-direction: column;
+    }
+
+    #chatbot-widget {
+        width: 90%;
+        right: 5%;
+        bottom: 10px;
+    }
+}
