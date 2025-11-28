@@ -1,0 +1,29 @@
+
+services:
+  # Service Python (API + IA)
+  api:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "5000:5000" # flask
+    volumes:
+      # Pour le développement : modification du code en temps réel
+      - ./backend:/app
+      # IMPORTANT : On crée un volume pour stocker le modèle IA
+      # pour ne pas le retélécharger à chaque redémarrage (400Mo économisés)
+      - huggingface_cache:/root/.cache/huggingface
+    environment:
+      - FLASK_ENV=development
+
+  # Service Frontend (Pour servir ton HTML proprement)
+  web:
+    image: nginx:alpine
+    container_name: frontend
+    ports:
+      - "8080:80"  # Ton site sera accessible sur http://localhost:8080
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+
+# Définition du volume pour le cache du modèle
+volumes:
+  huggingface_cache:

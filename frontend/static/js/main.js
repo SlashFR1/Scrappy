@@ -6,7 +6,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     /* ==========================================================================
        [MODULE] TABS NAVIGATION SYSTEM
        Handles switching between search modes (Job, Internship, Specific).
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // [UI Update] Activate the clicked tab and corresponding panel
             tab.classList.add('active');
             const targetId = tab.getAttribute('data-target');
-            
+
             const targetPane = document.getElementById(targetId);
             if (targetPane) targetPane.classList.add('active');
         });
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scrapeForms.forEach(form => {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             // [UI State] Clear previous results and show loading spinner
             resultsArea.innerHTML = '';
             loader.classList.remove('hidden');
@@ -65,15 +65,15 @@ document.addEventListener('DOMContentLoaded', () => {
                  */
 
                 // Simulate network delay (1000ms)
-                await new Promise(resolve => setTimeout(resolve, 1000)); 
-                
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
                 // Mock Data Response
                 const fakeResults = [
                     { title: "Développeur Python Junior", company: "TechCorp", desc: "Paris - CDI" },
                     { title: "Data Analyst", company: "DataSols", desc: "Remote - Freelance" },
                     { title: "Stage Backend", company: "StartUp", desc: "Lyon - 6 mois" }
                 ];
-                
+
                 displayResults(fakeResults);
 
             } catch (error) {
@@ -126,16 +126,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
-    
+
     /**
      * Global function exposed to window for the 'onclick' attribute in HTML.
      * Toggles the minimized/expanded state of the widget.
      */
-    window.toggleChatbot = function() {
+    window.toggleChatbot = function () {
         chatWidget.classList.toggle('chatbot-closed');
         const icon = chatWidget.querySelector('.toggle-icon');
         const isClosed = chatWidget.classList.contains('chatbot-closed');
-        
+
         // Update UI icon
         icon.textContent = isClosed ? '▲' : '▼';
     };
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const userMsg = chatInput.value.trim();
-        
+
         // Validator: Ignore empty submissions
         if (!userMsg) return;
 
@@ -153,14 +153,39 @@ document.addEventListener('DOMContentLoaded', () => {
         chatInput.value = '';
 
         // [UI] Show "Thinking" Placeholder
-        const thinkingMsg = addMessage("...", 'bot'); 
-        
-        // [Logic] Simulate API Latency
-        await new Promise(resolve => setTimeout(resolve, 800));
-        
-        // [UI] Replace placeholder with actual response
-        thinkingMsg.remove();
-        addMessage("Je suis une réponse simulée par le frontend !", 'bot');
+        const thinkingMsg = addMessage("L'IA réfléchit...", 'bot');
+
+        try {
+            // [LOGIC] APPEL AU SERVEUR PYTHON
+            const response = await fetch('http://127.0.0.1:5000/api/keywords', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: userMsg })
+            });
+
+            if (!response.ok) throw new Error('Erreur serveur');
+
+            const data = await response.json();
+
+            // [UI] Construire la réponse
+            let botText = "";
+            if (data.suggestions && data.suggestions.length > 0) {
+                botText = "Voici des mots-clés suggérés : " + data.suggestions.join(', ');
+            } else {
+                botText = "Je n'ai pas trouvé de mot-clé pertinent pour cette demande.";
+            }
+
+            // [UI] Replace placeholder with actual response
+            thinkingMsg.remove();
+            addMessage(botText, 'bot');
+
+        } catch (error) {
+            console.error("Erreur de connexion à l'IA:", error);
+            thinkingMsg.remove();
+            addMessage("Désolé, je n'arrive pas à joindre le cerveau Python (vérifie qu'il est lancé).", 'bot');
+        }
     });
 
     /**
@@ -173,12 +198,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const div = document.createElement('div');
         div.classList.add('msg', sender);
         div.textContent = text;
-        
+
         chatMessages.appendChild(div);
-        
+
         // Auto-scroll to the bottom
-        chatMessages.scrollTop = chatMessages.scrollHeight; 
-        
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
         return div;
     }
 });
